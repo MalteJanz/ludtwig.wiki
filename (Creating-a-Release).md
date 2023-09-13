@@ -15,13 +15,13 @@ Note to self: The steps below should be integrated into the release pipeline in 
 ## Docker (WIP)
 To build and publish a docker image version use (WIP):
 ```bash
-docker build -t maltejanz/ludtwig:0.7.0-gamma .
+docker build --platform linux/amd64 -t maltejanz/ludtwig:0.7.0 .
 ```
 followed by
 ```bash
-docker push maltejanz/ludtwig:0.7.0-gamma
+docker push maltejanz/ludtwig:0.7.0
 ```
 and it can be tested locally like:
 ```bash
-docker run --rm -v $(pwd):/ludtwig maltejanz/ludtwig:0.7.0-gamma ludtwig --version
+docker run --rm -v $(pwd):/ludtwig maltejanz/ludtwig:0.7.0 ludtwig --version
 ```
