@@ -31,3 +31,16 @@ and it can be tested locally like:
 ```bash
 docker run --rm -v $(pwd):/ludtwig maltejanz/ludtwig:0.7.0 ludtwig --version
 ```
+
+### NixPkgs
+How to update a nix package manually (ludtwig):
+1. Clone https://github.com/NixOS/nixpkgs
+2. `cd pkgs/by-name/lu/ludtwig`
+3. Adjust the `package.nix` there:
+	1. increase the version
+	2. empty the `hash` under `fetchFromGitHub`
+4. Run `nix-build -E 'with import <nixpkgs> {}; callPackage ./package.nix {}' -v`
+	1. Should display hashes which needs to be replaced in `package.nix`
+5. Create pull request and get it merged
+
+This process may be automated by https://ryantm.github.io/nixpkgs-update/ but that needs further research on my side.
